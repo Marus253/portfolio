@@ -10,13 +10,11 @@ export const NAV_ITEMS = [
   { label: "Services", to: "/services" },
   { label: "À propos", to: "/a-propos" },
   { label: "Notes", to: "/notes" },
-  { label: "CV", to: "/cv" },
   { label: "Contact", to: "/contact" },
 ];
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-// Barre fine en haut + menu plein écran (liens géants à gauche, coordonnées à droite).
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -40,112 +38,50 @@ export default function Navbar() {
 
   return (
     <>
-      <header
-        className={`fixed inset-x-0 top-0 z-50 transition-colors duration-200 ${
-          scrolled && !open ? "border-b border-stroke bg-bg" : "border-b border-transparent"
-        }`}
-      >
+      <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-200 ${scrolled && !open ? "border-b border-stroke bg-bg" : "border-b border-transparent"}`}>
         <nav aria-label="Navigation principale" className="mx-auto flex h-16 max-w-[1320px] items-center justify-between px-6 md:px-10 lg:px-16">
           <Link to="/" aria-label="Accueil" className="flex items-center gap-2.5 font-display text-xl normal-case tracking-tight text-text-primary">
             <img src={profile.logo} alt="" width={40} height={40} className="h-10 w-10" />
             {profile.lastName}
           </Link>
-
           <div className="hidden items-center gap-8 md:flex">
-            {NAV_ITEMS.slice(1, 5).map((i) => (
-              <NavLink
-                key={i.to}
-                to={i.to}
-                className={({ isActive }) => `text-sm transition-colors duration-150 ${isActive ? "text-text-primary" : "text-muted hover:text-text-primary"}`}
-              >
-                {i.label}
+            {NAV_ITEMS.slice(1, 5).map((item) => (
+              <NavLink key={item.to} to={item.to} className={({ isActive }) => `text-sm transition-colors duration-150 ${isActive ? "text-text-primary" : "text-muted hover:text-text-primary"}`}>
+                {item.label}
               </NavLink>
             ))}
           </div>
-
           <div className="flex items-center gap-2">
-            <Link
-              to="/contact"
-              className="hidden rounded-full bg-text-primary px-4 py-2 text-sm font-medium text-bg transition-colors hover:bg-text-primary/85 sm:inline-flex"
-            >
+            <Link to="/contact" className="hidden rounded-full bg-text-primary px-4 py-2 text-sm font-medium text-bg transition-colors hover:bg-text-primary/85 sm:inline-flex">
               Discuter d'un projet
             </Link>
-            <button
-              type="button"
-              aria-expanded={open}
-              aria-controls="menu-plein-ecran"
-              aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
-              onClick={() => setOpen((o) => !o)}
-              className="relative z-[70] grid h-10 w-10 place-items-center rounded-full border border-stroke text-text-primary transition-colors hover:border-muted"
-            >
+            <button type="button" aria-expanded={open} aria-controls="menu-plein-ecran" aria-label={open ? "Fermer le menu" : "Ouvrir le menu"} onClick={() => setOpen((value) => !value)} className="relative z-[70] grid h-10 w-10 place-items-center rounded-full border border-stroke text-text-primary transition-colors hover:border-muted">
               <Icon name={open ? "x" : "menu"} size={18} />
             </button>
           </div>
         </nav>
       </header>
-
       <AnimatePresence>
         {open && (
-          <motion.div
-            id="menu-plein-ecran"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Menu"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2, ease }}
-            className="fixed inset-0 z-[60] overflow-y-auto bg-surface"
-          >
+          <motion.div id="menu-plein-ecran" role="dialog" aria-modal="true" aria-label="Menu" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2, ease }} className="fixed inset-0 z-[60] overflow-y-auto bg-surface">
             <div className="mx-auto grid min-h-full max-w-[1320px] gap-12 px-6 pb-12 pt-24 md:grid-cols-[1.4fr_1fr] md:px-10 lg:px-16">
               <ul className="flex flex-col justify-center border-stroke md:border-r md:pr-10">
-                {NAV_ITEMS.map((i) => (
-                  <li key={i.to} className="border-b border-stroke">
-                    <NavLink
-                      to={i.to}
-                      end={i.to === "/"}
-                      className={({ isActive }) =>
-                        `block py-3 transition-colors md:py-4 ${isActive ? "text-text-primary" : "text-muted hover:text-text-primary"}`
-                      }
-                    >
-                      <span className="font-display text-4xl sm:text-5xl lg:text-6xl">{i.label}</span>
+                {NAV_ITEMS.map((item) => (
+                  <li key={item.to} className="border-b border-stroke">
+                    <NavLink to={item.to} end={item.to === "/"} className={({ isActive }) => `block py-3 transition-colors md:py-4 ${isActive ? "text-text-primary" : "text-muted hover:text-text-primary"}`}>
+                      <span className="font-display text-4xl sm:text-5xl lg:text-6xl">{item.label}</span>
                     </NavLink>
                   </li>
                 ))}
               </ul>
-
               <div className="flex flex-col justify-end gap-8 text-sm md:justify-center">
-                <div>
-                  <p className="text-xs text-muted">Téléphone</p>
-                  <a href={`tel:${profile.phone.replace(/\s/g, "")}`} className="mt-1 block text-lg">
-                    {profile.phone}
-                  </a>
-                </div>
-                <div>
-                  <p className="text-xs text-muted">Email</p>
-                  <a href={`mailto:${profile.email}`} className="mt-1 block break-all text-lg">
-                    {profile.email}
-                  </a>
-                </div>
-                <div>
-                  <p className="text-xs text-muted">Disponibilité</p>
-                  <p className="mt-1 text-lg">{profile.hours}</p>
-                </div>
+                <div><p className="text-xs text-muted">Téléphone</p><a href={`tel:${profile.phone.replace(/\s/g, "")}`} className="mt-1 block text-lg">{profile.phone}</a></div>
+                <div><p className="text-xs text-muted">Email</p><a href={`mailto:${profile.email}`} className="mt-1 block break-all text-lg">{profile.email}</a></div>
+                <div><p className="text-xs text-muted">Disponibilité</p><p className="mt-1 text-lg">{profile.hours}</p></div>
                 <ul className="flex flex-wrap gap-x-6 gap-y-2">
-                  {socials
-                    .filter((s) => s.href.startsWith("http"))
-                    .map((s) => (
-                      <li key={s.label}>
-                        <a href={s.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-muted hover:text-text-primary">
-                          {s.label} <Icon name="arrow-up-right" size={14} />
-                        </a>
-                      </li>
-                    ))}
-                  <li>
-                    <a href={profile.cv} download className="inline-flex items-center gap-1 text-muted hover:text-text-primary">
-                      CV <Icon name="download" size={14} />
-                    </a>
-                  </li>
+                  {socials.filter((social) => social.href.startsWith("http")).map((social) => (
+                    <li key={social.label}><a href={social.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-muted hover:text-text-primary">{social.label} <Icon name="arrow-up-right" size={14} /></a></li>
+                  ))}
                 </ul>
               </div>
             </div>
