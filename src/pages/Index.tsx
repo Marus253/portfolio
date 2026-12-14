@@ -7,20 +7,30 @@ export default function Index() {
   return (
     <main id="contenu" className="mx-auto max-w-4xl px-6 py-8 sm:py-12">
       <header className="flex items-center justify-between gap-6 border-b border-stroke pb-5">
-        <a href="#accueil" className="font-medium">{profile.fullName}</a>
+        <a href="#accueil" className="flex items-center gap-3 font-medium">
+          <span className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-full bg-[#f5f2e8]">
+            <img src={profile.persona} alt="" width={44} height={44} className="h-full w-full object-contain" />
+          </span>
+          {profile.fullName}
+        </a>
         <nav aria-label="Navigation principale" className="flex gap-5 text-sm text-muted">
           <a className="hover:text-text-primary" href="#projets">Projets</a>
           <a className="hover:text-text-primary" href="#contact">Contact</a>
         </nav>
       </header>
 
-      <section id="accueil" className="py-20 sm:py-28">
-        <p className="text-sm text-muted">{profile.title} · {profile.city}</p>
-        <h1 className="mt-4 font-display text-4xl leading-tight sm:text-6xl">{profile.headline}</h1>
-        <p className="mt-6 max-w-2xl leading-relaxed text-muted">{profile.pitch}</p>
-        <a className="mt-7 inline-block rounded-md bg-text-primary px-4 py-2 text-sm font-medium text-bg hover:opacity-85" href={`mailto:${profile.email}`}>
-          Me contacter
-        </a>
+      <section id="accueil" className="flex flex-col-reverse items-start gap-8 py-16 sm:flex-row sm:items-center sm:justify-between sm:py-28">
+        <div>
+          <p className="text-sm text-muted">{profile.title} · {profile.city}</p>
+          <h1 className="mt-4 font-display text-4xl leading-tight sm:text-6xl">{profile.headline}</h1>
+          <p className="mt-6 max-w-2xl leading-relaxed text-muted">{profile.pitch}</p>
+          <a className="mt-7 inline-block rounded-md bg-text-primary px-4 py-2 text-sm font-medium text-bg hover:opacity-85" href={`mailto:${profile.email}`}>
+            Me contacter
+          </a>
+        </div>
+        <div className="grid h-40 w-40 shrink-0 place-items-center overflow-hidden rounded-full bg-[#f5f2e8] sm:h-52 sm:w-52">
+          <img src={profile.persona} alt={`Illustration de ${profile.fullName}`} width={208} height={208} className="h-full w-full object-contain" />
+        </div>
       </section>
 
       <section id="projets" aria-labelledby="titre-projets">

@@ -5,6 +5,7 @@ export const profile = {
   lastName: "Musau",
   fullName: "Warren Emmanuel Musau",
   initials: "WM",
+  persona: "./images/persona.png",
   title: "Développeur logiciel backend",
   city: "Kinshasa, RDC",
   email: "warrenmusau5@gmail.com",
