@@ -51,11 +51,6 @@ export default function Contact() {
               ))}
             </dl>
             <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-              <li>
-                <a href={profile.cv} download className="inline-flex items-center gap-1.5 text-muted hover:text-text-primary">
-                  CV <Icon name="download" size={14} />
-                </a>
-              </li>
               {socials
                 .filter((s) => s.href.startsWith("http"))
                 .map((s) => (

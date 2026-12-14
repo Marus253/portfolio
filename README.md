@@ -1,8 +1,8 @@
 # Portfolio — Warren Musau
 
-Portfolio personnel : développeur backend & systèmes basé à Kinshasa.
+Portfolio personnel simple : présentation, projets et contact.
 
-**Stack :** React 18 · Vite · TypeScript · Tailwind CSS · GSAP (ScrollTrigger) · Framer Motion · hls.js
+**Stack :** React 18 · Vite · TypeScript · Tailwind CSS
 
 ## Lancer en local
 
@@ -15,19 +15,7 @@ npm run preview
 
 ## Modifier le contenu
 
-Tout le texte (projets, parcours, statistiques, liens, email) est dans **`src/data.ts`**.
-Le CV est `public/cv-warren-musau.pdf`, la photo `public/images/warren.jpeg`.
-
-## Structure
-
-```
-src/
-  data.ts              contenu du site
-  pages/Index.tsx      page d'accueil (chargement + sections)
-  pages/Resume.tsx     page /cv avec aperçu PDF
-  sections/            Hero, Works, Journey, Explorations, Stats, Contact
-  components/          Navbar, LoadingScreen, HlsVideo, Modal, GradientButton…
-```
+Les projets sont définis dans `src/data/projects.ts` et les informations de contact dans `src/data/profile.ts`.
 
 ## Déploiement (GitHub Pages)
 

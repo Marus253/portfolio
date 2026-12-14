@@ -3,7 +3,7 @@
 // Pour ajouter de vraies captures : mets les images dans public/images/projets/
 // puis liste-les dans `screenshots` (ex. "images/projets/bma-dashboard.png").
 
-export type Visual = "bma" | "mediflow" | "secpipeline" | "sigir" | "vision" | "pharma";
+export type Visual = "bma" | "mediflow" | "sigir" | "vision" | "pharma" | "escrow";
 export type Status = "fonctionnel" | "en-cours" | "a-construire" | "prototype" | "finalise";
 
 export const statusLabel: Record<Status, string> = {
@@ -20,6 +20,7 @@ export type Project = {
   slug: string;
   title: string;
   tagline: string;
+  repositoryUrl?: string;
   status: Status;
   featured: boolean;
   visual: Visual;
@@ -123,44 +124,10 @@ export const projects: Project[] = [
     confidentiality: "Aucune donnée médicale réelle n'est utilisée ni publiée : les démonstrations reposent sur des données fictives.",
   },
   {
-    slug: "secpipeline-guard",
-    title: "SecPipeline & Guard",
-    tagline: "Chaîne DevSecOps de démonstration",
-    status: "a-construire",
-    featured: true,
-    visual: "secpipeline",
-    stack: ["FastAPI", "Docker", "GitHub Actions", "Tests", "Analyse statique"],
-    business: "Aider une équipe à détecter les problèmes de qualité et de sécurité avant chaque livraison, automatiquement.",
-    technical: "Application FastAPI conteneurisée, pipeline GitHub Actions : tests automatisés, analyse statique, audit des dépendances et rapports.",
-    summary: {
-      problem: "Des failles et régressions découvertes trop tard, après la mise en production.",
-      users: "Petites équipes de développement sans spécialiste sécurité dédié.",
-      goal: "Un pipeline reproductible qui bloque une livraison quand un contrôle échoue.",
-    },
-    context:
-      "Projet de référence en cours de construction, destiné à démontrer une démarche d'ingénierie complète : code, tests, sécurité et documentation.",
-    role: ["Conception et réalisation complètes (projet personnel)."],
-    solution: [
-      "Application FastAPI d'exemple, conteneurisée avec Docker.",
-      "Pipeline GitHub Actions : tests, analyse statique, audit des dépendances.",
-      "Rapports avant / après correction.",
-    ],
-    architecture: [
-      { label: "Code", detail: "FastAPI · Docker" },
-      { label: "CI", detail: "GitHub Actions" },
-      { label: "Contrôles", detail: "Tests · SAST · dépendances" },
-      { label: "Rapports", detail: "Résultats publiés" },
-    ],
-    quality: [],
-    screenshots: [],
-    results: [],
-    limits: ["En construction : le dépôt, les rapports et le guide d'installation seront publiés ici."],
-    links: [],
-  },
-  {
     slug: "sigir",
     title: "SIGIR",
     tagline: "Gestion des infractions routières en RDC",
+    repositoryUrl: "https://github.com/Marus253/projet_SIGIR",
     status: "prototype",
     featured: false,
     visual: "sigir",
@@ -195,6 +162,7 @@ export const projects: Project[] = [
     slug: "vision-v",
     title: "Vision-V",
     tagline: "Prototype d'identification de véhicules",
+    repositoryUrl: "https://github.com/Marus253/projet-reconnaissance-plaque",
     status: "prototype",
     featured: false,
     visual: "vision",
@@ -225,6 +193,7 @@ export const projects: Project[] = [
     slug: "pharmastock",
     title: "PharmaStock",
     tagline: "Gestion de stock pharmaceutique",
+    repositoryUrl: "https://github.com/Marus253/approvisionnement-en-produits-pharmaceutiques",
     status: "finalise",
     featured: false,
     visual: "pharma",
@@ -248,6 +217,39 @@ export const projects: Project[] = [
     results: [],
     limits: [],
     links: [],
+  },
+  {
+    slug: "escrow-services",
+    title: "Escrow Services",
+    tagline: "API de séquestre pour encadrer les paiements entre acheteurs et vendeurs",
+    repositoryUrl: "https://github.com/Marus253/Escrow-Service",
+    status: "a-construire",
+    featured: true,
+    visual: "escrow",
+    stack: ["Python", "FastAPI", "PostgreSQL"],
+    business: "Projet d'API de séquestre : retenir les fonds pendant une transaction et prévoir leur libération ou leur remboursement après confirmation ou médiation.",
+    technical: "Le dépôt est actuellement un squelette. Les parcours et règles métier du MVP restent à implémenter ; aucun paiement réel n'est intégré.",
+    summary: {
+      problem: "Lors d'une transaction à distance, acheteur et vendeur n'ont pas toujours de garantie réciproque.",
+      users: "Acheteurs, vendeurs et médiateurs.",
+      goal: "Définir une API qui encadre le financement, la livraison et la résolution des litiges.",
+    },
+    context: "Projet en phase de cadrage. Le dépôt décrit les exigences du MVP, mais ne contient pas encore d'API fonctionnelle.",
+    role: ["Conception du périmètre et des règles métier du MVP."],
+    solution: [
+      "Définir les rôles acheteur, vendeur et médiateur.",
+      "Prévoir les états d'une transaction, de sa création à sa clôture.",
+      "Documenter les exigences d'idempotence, d'atomicité et de journalisation.",
+    ],
+    architecture: [
+      { label: "API cible", detail: "Python · FastAPI" },
+      { label: "Données cible", detail: "PostgreSQL" },
+    ],
+    quality: [],
+    screenshots: [],
+    results: [],
+    limits: ["Squelette uniquement : les fonctionnalités du MVP ne sont pas encore implémentées.", "Aucun prestataire de paiement ni paiement réel intégré."],
+    links: [{ label: "Dépôt GitHub", href: "https://github.com/Marus253/Escrow-Service" }],
   },
 ];
 

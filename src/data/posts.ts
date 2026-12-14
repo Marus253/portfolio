@@ -13,18 +13,6 @@ export type Post = {
 
 export const posts: Post[] = [
   {
-    slug: "bloquer-une-livraison",
-    title: "Bloquer une livraison quand un contrôle échoue",
-    date: "2026-11-10",
-    tag: "DevSecOps",
-    excerpt: "Pourquoi SecPipeline arrête tout dès qu'un test, une analyse statique ou un audit de dépendances signale un problème.",
-    body: [
-      "Les failles et les régressions coûtent le plus cher quand on les découvre après la mise en production. C'est le problème de départ de SecPipeline & Guard, la chaîne DevSecOps de démonstration que je construis.",
-      "Le principe est simple : chaque modification passe par un pipeline GitHub Actions qui lance les tests automatisés, une analyse statique du code et un audit des dépendances. Si un contrôle échoue, la livraison est bloquée.",
-      "L'objectif n'est pas d'empiler des outils, mais de rendre le résultat reproductible et lisible, avec des rapports avant / après correction. C'est utile surtout pour les petites équipes qui n'ont pas de spécialiste sécurité dédié.",
-    ],
-  },
-  {
     slug: "contrat-api-strict",
     title: "Un contrat d'API strict pour en finir avec les erreurs 422",
     date: "2026-11-03",

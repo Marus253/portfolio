@@ -1,5 +1,4 @@
-// Profil, parcours et compétences. Règle : n'écrire ici que des faits vérifiables
-// (alignés sur le CV PDF). Modifie ce fichier pour mettre à jour le site.
+// Profil, parcours et compétences. Modifie ce fichier pour mettre à jour le site.
 
 export const profile = {
   firstName: "Warren",
@@ -11,11 +10,6 @@ export const profile = {
   email: "warrenmusau5@gmail.com",
   phone: "+243 842 038 593",
   whatsapp: "243842038593",
-  cv: "cv-warren-musau.pdf",
-  cvUpdated: "octobre 2026",
-  photo: "images/warren.jpeg",
-  cutout: "images/warren-detoure.webp", // portrait détouré (hero)
-  logo: "images/shibi.webp", // avatar « shibi » utilisé comme logo
   headline: "Je conçois des logiciels qui répondent à de vrais besoins métier.",
   pitch:
     "Je développe des applications backend et des solutions logicielles en portant une attention particulière à la fiabilité, aux données, aux tests et à la sécurité.",
